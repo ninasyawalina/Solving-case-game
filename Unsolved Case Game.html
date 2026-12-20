@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Unsolved Case Game</title>
+<meta name="claude:search" content="Editable detective-style presentation game on a corkboard with polaroid clue photos, red pins and string, torn-paper labels and numbered yellow stickies. Each case opens a story and a true/false or multiple-choice question; solving all unlocks the final reveal. Built-in editor. Similar to Genially case-solving templates.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--ink:#2a2118;--red:#d63a3a;--ok:#2e8b57;--yel:#f7d94c;--lab:#b9c5cd;--pap:#e8e2cc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;color:#f4efe1;font-family:Georgia,'Times New Roman',serif;
+background:radial-gradient(ellipse at 30% 20%,#1d4157 0,transparent 55%),radial-gradient(ellipse at 80% 90%,#2a1d12 0,transparent 50%),#10283a}
+button{font-family:system-ui,sans-serif;cursor:pointer;border:0}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font:600 13px system-ui,sans-serif}
+.top button{background:#ffffff22;color:#f4efe1;border-radius:8px;padding:8px 12px;font-weight:600;font-size:13px;margin-left:6px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 12px 24px}
+.board{container-type:inline-size;border:.9cqw solid #d3d8da;border-radius:4px;box-shadow:0 8px 24px #0008;
+background:radial-gradient(circle at 20% 30%,#c98a54 0 1px,transparent 2px) 0 0/9px 9px,radial-gradient(circle at 70% 60%,#9d6034 0 1px,transparent 2px) 0 0/7px 7px,#b8763f}
+.stage{position:relative;aspect-ratio:980/560;container-type:inline-size;color:var(--ink)}
+.torn{clip-path:polygon(0 4%,5% 0,12% 5%,20% 1%,30% 5%,40% 0,50% 4%,60% 1%,70% 5%,80% 0,90% 4%,100% 1%,99% 40%,100% 70%,98% 100%,88% 95%,75% 100%,60% 96%,45% 100%,30% 95%,15% 100%,4% 96%,0 100%,1% 60%)}
+.ttl{position:absolute;left:2%;top:2%;width:38%;background:var(--pap);padding:2.2cqw 2.4cqw;font:900 2.4cqw/1.15 system-ui,sans-serif;text-transform:uppercase;text-align:center;transform:rotate(-1.5deg)}
+.cap{position:absolute;left:3%;bottom:4%;width:64%;background:var(--pap);padding:1.4cqw 2cqw;font:1.35cqw/1.35 Georgia,serif;text-align:center;transform:rotate(-.6deg);z-index:1}
+svg.str{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.u{position:absolute;width:15%;z-index:3;cursor:pointer;background:none;padding:0;text-align:left;color:inherit}
+.pol{position:relative;background:#d8d4b6;padding:5% 5% 5%;aspect-ratio:1/1;box-shadow:.3cqw .5cqw 1cqw #0006}
+.pol .art{height:100%;display:flex;align-items:center;justify-content:center;font-size:4.4cqw;white-space:nowrap;background:linear-gradient(160deg,#6a63c9,#8f6fc0 45%,#4b6fb5);box-shadow:inset 0 0 1.5cqw #0005}
+.pin{position:absolute;top:-1.2%;left:50%;width:2.2cqw;height:2.2cqw;margin-left:-1.1cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7b7b,#c42525 60%);box-shadow:0 .4cqw .6cqw #0007;z-index:4}
+.num{position:absolute;left:-32%;top:34%;background:var(--yel);padding:.6cqw 1.5cqw;font:900 2.4cqw system-ui,sans-serif;transform:rotate(-5deg);box-shadow:.2cqw .3cqw .6cqw #0004;z-index:5}
+.lab{position:absolute;width:125%;background:var(--lab);padding:1.4cqw 1.6cqw 3cqw;font:italic 1.5cqw/1.25 Georgia,serif;text-align:center;z-index:5;transform:rotate(-2deg);filter:drop-shadow(.2cqw .3cqw .4cqw #0005)}
+.mag{position:absolute;left:50%;bottom:.6cqw;margin-left:-1.4cqw;width:2.8cqw;height:2.8cqw;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center}
+.mag svg{width:55%;height:55%}
+.u.done .pol::after{content:"✓";position:absolute;right:-2%;top:-6%;width:3.6cqw;height:3.6cqw;border-radius:50%;background:var(--ok);color:#fff;font:900 2.4cqw/3.6cqw system-ui;text-align:center;z-index:6}
+.u.done .lab{background:#bfdcc8}
+.fin{position:absolute;right:1%;bottom:2%;width:34%;height:16%;z-index:6;background:none;padding:0;display:block}
+.fin .q{position:absolute;left:0;top:0;background:var(--yel);padding:.6cqw 1.5cqw;font:900 2.4cqw system-ui;box-shadow:.2cqw .3cqw .6cqw #0004;transform:rotate(-4deg)}
+.fin .tag{position:absolute;right:0;bottom:0;width:86%;height:78%;background:var(--pap);display:flex;align-items:center;justify-content:space-between;padding:0 2cqw;font:900 2.2cqw/1.1 system-ui,sans-serif;text-transform:uppercase;text-align:right;transform:rotate(-3deg)}
+.fin .st{width:3.2cqw;height:3.2cqw;flex:none;border-radius:50%;background:#111;color:#fff;font-size:1.8cqw;display:flex;align-items:center;justify-content:center;outline:.25cqw solid var(--red);outline-offset:.4cqw}
+.fin.lock{opacity:.6}.fin.lock .st{outline:0}
+/* overlay screens */
+#ov{position:fixed;inset:0;display:none;overflow:auto;z-index:9;padding:16px;
+background:radial-gradient(ellipse at 30% 20%,#1d4157 0,transparent 55%),#0e2434}
+#ov.on{display:block}
+.scr{max-width:900px;margin:4vh auto 0;display:flex;align-items:center;position:relative}
+.fold{flex:0 0 40%;background:linear-gradient(135deg,#e0802f,#c96a20);padding:7% 6% 7%;min-height:300px;box-shadow:0 6px 18px #0009;position:relative;z-index:1}
+.fold h3{margin:0 0 14px;font:900 italic 24px system-ui,sans-serif;text-transform:uppercase;color:#3a1c06;transform:rotate(-4deg)}
+.fold .pol{aspect-ratio:1/1;max-width:300px;transform:rotate(2deg)}
+.fold .art{font-size:64px;white-space:nowrap;position:relative}
+.fold .art::after{content:"";position:absolute;width:75%;height:62%;border:4px solid var(--red);border-radius:50%;transform:rotate(-8deg)}
+.clip{position:absolute;top:-14px;left:40%;width:70px;height:26px;border:4px solid #e24a4a;border-radius:14px;transform:rotate(-12deg);z-index:2}
+.pap{flex:1;margin-left:-30px;background:linear-gradient(120deg,#fafaf7,#efefea 60%,#fbfbf8);color:var(--ink);padding:36px 28px 26px 52px;min-height:260px;box-shadow:0 6px 18px #0009;position:relative;text-align:center}
+.pap .nb{position:absolute;left:-2px;top:-14px;background:var(--lab);padding:6px 16px;font:900 18px system-ui,sans-serif;transform:rotate(-3deg)}
+.pap .back{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:#111;color:#fff;font-size:18px}
+.pap p{margin:0 0 12px;font-size:15px;line-height:1.45}
+.pap .qq{font:600 19px/1.35 Georgia,serif;margin:10px 0 14px}
+.opt{display:block;width:100%;background:#e7e7e4;color:var(--ink);margin:8px 0;padding:11px;font:16px Georgia,serif;border-radius:0}
+.opt.sel{background:#3b3b3b;color:#fff}
+.opts2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.opts2 .opt{margin:6px 0}
+.send{background:#555;color:#fff;border-radius:20px;padding:7px 20px;font-weight:700;font-size:13px;margin-top:8px}
+.fb{min-height:22px;margin-top:10px;font:600 14px system-ui,sans-serif}
+.bad{color:var(--red)}.good{color:var(--ok)}
+.shake{animation:s .3s}@keyframes s{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.big{font-size:56px;margin:6px 0}
+.ed{max-width:620px;margin:0 auto;background:#f4efe1;color:#222;border-radius:8px;padding:18px}
+.ed h2{margin:0 0 6px;font:800 20px system-ui,sans-serif}
+.ed label{display:block;font:600 12px system-ui,sans-serif;margin:8px 0 2px}
+.ed input,.ed textarea{width:100%;font:15px Georgia,serif;padding:8px;border:1px solid #aaa;border-radius:6px;background:#fff;color:#222}
+.ed fieldset{border:1px solid #b9ae92;border-radius:6px;margin:12px 0;padding:6px 10px 12px}
+.ed legend{font:800 13px system-ui,sans-serif}
+.ed .row{display:flex;gap:8px}.ed .row>div{flex:1}
+.ed button{padding:10px 14px;border-radius:8px;font-weight:700;font-size:14px;background:#0001;color:#222;margin-right:6px}
+.ed #save{background:#2a2118;color:#fff}
+/* animations */
+.u,.pol,.lab,.pin,.opt{transition:transform .25s cubic-bezier(.2,1.5,.4,1),filter .25s}
+.u:hover{z-index:8}
+.u:hover .pol{transform:translateY(-1.2cqw) rotate(-3deg) scale(1.08);filter:brightness(1.08)}
+.u:hover .lab{transform:rotate(1deg) scale(1.08)}
+.u:hover .pin{transform:translateY(-.6cqw) scale(1.2)}
+.u:active .pol{transform:scale(.97)}
+.u:not(.done) .mag{animation:ring 1.8s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 #fffa}100%{box-shadow:0 0 0 1.4cqw #fff0}}
+.intro .u{animation:drop .75s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:var(--d,0s)}
+.intro .ttl{animation:slideL .7s backwards}
+.intro .cap{animation:slideU .7s .9s backwards}
+.intro .fin{animation:slideU .7s 1.2s backwards}
+.intro svg.str{animation:wipe 1.8s .5s ease-out backwards}
+.u.pop{animation:pop .7s}
+@keyframes drop{from{opacity:0;transform:translateY(-70px) rotate(-14deg) scale(.7)}}
+@keyframes slideL{from{opacity:0;transform:translateX(-90px) rotate(-8deg)}}
+@keyframes slideU{from{opacity:0;transform:translateY(40px)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes pop{30%{transform:scale(1.18) rotate(-4deg)}60%{transform:scale(.95)}}
+.fin:not(.lock){animation:glow 1.3s ease-in-out infinite}
+.fin:not(.lock) .st{animation:spin 3s linear infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 1.4cqw #ffd84d)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+#ov.on{animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.scr .fold{animation:folderIn .6s cubic-bezier(.2,1.2,.4,1) backwards}
+.scr .pap{animation:unfold .6s .25s ease-out backwards;transform-origin:left center}
+@keyframes folderIn{from{opacity:0;transform:translateX(-120px) rotate(-8deg)}}
+@keyframes unfold{from{opacity:0;transform:scaleX(.05)}}
+.fold .pol{animation:swing 3s ease-in-out infinite;transform-origin:50% 0}
+@keyframes swing{0%,100%{transform:rotate(1deg)}50%{transform:rotate(3.5deg)}}
+.fold .art::after{animation:circ .6s .7s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes circ{from{opacity:0;transform:rotate(-8deg) scale(0)}}
+.opt:hover{transform:translateY(-2px)}.opt.sel{transform:scale(1.03)}
+.stamp{position:absolute;right:18px;bottom:50px;border:5px solid var(--ok);color:var(--ok);font:900 30px system-ui,sans-serif;padding:4px 14px;border-radius:6px;transform:rotate(-14deg);background:#fff9;pointer-events:none;animation:stamp .45s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes stamp{from{opacity:0;transform:rotate(-14deg) scale(3)}}
+.cf{position:fixed;top:-20px;width:10px;height:14px;z-index:20;pointer-events:none;animation:fall var(--t) linear forwards}
+@keyframes fall{to{transform:translate(var(--x),108vh) rotate(720deg)}}
+.win{max-width:520px;margin:8vh auto 0;text-align:center;position:relative;padding:20px}
+.win::before{content:"";position:absolute;left:50%;top:40%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:repeating-conic-gradient(#ffd84d26 0 10deg,transparent 10deg 20deg);animation:spin 18s linear infinite;-webkit-mask-image:radial-gradient(circle,#000 20%,transparent 70%);mask-image:radial-gradient(circle,#000 20%,transparent 70%)}
+.win>*{position:relative}
+.win .trophy{font-size:92px;animation:bounce 1.2s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(-14px) scale(1.08)}}
+.win h1{margin:6px 0;font:900 42px/1.05 system-ui,sans-serif;text-transform:uppercase;color:#ffd84d;text-shadow:0 3px 0 #a8741a,0 0 24px #ffd84d88;animation:slam .6s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes slam{from{opacity:0;transform:scale(3)}}
+.win .badge{display:inline-block;border:5px solid var(--red);color:#ff6b6b;border-color:#ff6b6b;font:900 22px system-ui,sans-serif;padding:4px 16px;border-radius:6px;transform:rotate(-8deg);margin:10px 0;animation:stamp .5s .6s cubic-bezier(.2,1.6,.4,1) backwards}
+.win p{font-size:17px;line-height:1.5;margin:10px 0 18px}
+.win .stars{font-size:28px;letter-spacing:6px}
+.win .stars span{display:inline-block;animation:tw 1.4s ease-in-out infinite}
+@keyframes tw{50%{transform:scale(1.5) rotate(20deg);opacity:.6}}
+.win button{background:#f7d94c;color:#2a2118;border-radius:24px;padding:12px 22px;font-weight:800;font-size:15px;margin:6px}
+.win button.g{background:#ffffff22;color:#f4efe1;font-weight:600}
+.tm{position:absolute;left:0;right:0;top:0;height:8px;background:#0002;overflow:hidden}
+.tb{height:100%;width:100%;background:#2e8b57;transition:width 1s linear,background .3s}
+.tt{position:absolute;right:56px;top:14px;font:700 15px system-ui,sans-serif;color:#2a2118}
+.tm.urgent .tb{background:#d63a3a}
+.tt.urgent{color:#d63a3a;animation:pulse .6s infinite}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.opt.ok{background:#2e8b57;color:#fff}.opt:disabled{cursor:default}
+.u.late .pol::after{content:"\u23f0";background:#c98a1a}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:700px){
+ .stage{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:34px 26px;padding:20px 16px 18px}
+ .ttl,.cap,.fin,.u,.lab,.num,.fin .q,.fin .tag{position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;width:auto}
+ .ttl{grid-column:1/-1;font-size:20px;padding:14px;transform:none}
+ .cap{grid-column:1/-1;font-size:13px;order:99;transform:none}
+ .u{width:auto}.pol .art{font-size:36px}.pin{width:18px;height:18px;margin-left:-9px}
+ .lab{margin:-10px 0 0;padding:8px 8px 26px;font-size:13px;width:auto}
+ .mag{width:24px;height:24px;margin-left:-12px;bottom:3px}
+ .num{position:absolute!important;left:-8px!important;top:-8px!important;font-size:16px;padding:3px 9px}
+ .u.done .pol::after{width:26px;height:26px;font-size:16px;line-height:26px}
+ .fin{grid-column:1/-1;order:100;height:70px}.fin .tag{position:absolute!important;right:0!important;bottom:0!important;width:100%;height:100%;font-size:17px;padding:0 16px}
+ .fin .q{position:absolute!important;left:-4px!important;top:-12px!important;font-size:18px;padding:3px 10px}.fin .st{width:30px;height:30px;font-size:15px}
+ svg.str{display:none}
+ .scr{flex-direction:column;margin-top:2vh}.fold{flex:none;width:100%;min-height:0}.fold .pol{margin:0 auto}
+ .pap{margin:-12px 0 0;width:100%;padding:34px 18px 22px}
+}
+</style>
+</head>
+<body>
+<div class="top"><span id="prog"></span><span><button id="edit">✏️ Edit</button><button id="reset">↺ Ulang</button></span></div>
+<div class="wrap"><div class="board"><div class="stage" id="stage"></div></div></div>
+<div id="ov"></div>
+<script>
+var DEFAULT={"timer":60,"title": "Kasus Hilangnya Semangat Nadia", "sub": "Ikuti jejak petunjuk untuk mengungkap mengapa Nadia perlahan menjauh dari semua orang.", "finalIcon": "🤝💛", "finalTitle": "Kasus Terungkap", "finalText": "Nadia tidak butuh satu pahlawan. Ia dibantu enam teman dengan enam bentuk dukungan: emosional, moral, sosial, materi, spiritual, dan ilmu. Satu per satu bebannya terangkat, dan semangatnya kembali.\n\nInilah support system dalam Islam: tidak berdiri sendiri, tetapi saling menguatkan. Rasulullah ﷺ bersabda bahwa seorang mukmin bagi mukmin lainnya bagaikan satu bangunan yang saling menguatkan (HR. Bukhari dan Muslim). Allah juga memerintahkan, “Tolong-menolonglah kamu dalam kebajikan dan takwa” (QS. Al-Ma’idah: 2).\n\nPertanyaan untukmu: siapa “Nadia” di sekitarmu, dan dukungan apa yang bisa kamu berikan?", "winTitle": "Kasus terpecahkan!", "winText": "Hebat, kamu berhasil menemukan keenam bentuk dukungan untuk Nadia. Ingat: support system yang kuat dibangun dari banyak tangan yang saling menguatkan.", "cases": [{"icon": "😢🌙", "title": "Lampu kamar yang menyala tengah malam", "story": "Nadia, mahasiswa semester 3 yang merantau jauh dari keluarga, belakangan sering terlihat murung. Suatu malam, Aisyah, teman kosnya, melihat lampu kamar Nadia masih menyala dan mendengar isak tangis pelan dari balik pintu. Saat diketuk, Nadia hanya menjawab, “Aku nggak apa-apa,” padahal matanya sembab. Aisyah ingin membantu, tetapi bingung harus berbuat apa.", "q": "Apa tindakan Aisyah yang paling tepat? Semua pilihan terlihat baik, tetapi hanya satu yang paling dibutuhkan Nadia saat ini.", "opts": "Mengajaknya ikut kajian besok pagi\nMeminjamkan catatan kuliah agar nilainya tidak turun\nDuduk menemaninya dan mendengarkan tanpa menghakimi\nMengajaknya ikut acara kumpul angkatan akhir pekan", "ans": 3, "exp": "Dukungan Emosional. Nadia sedang menangis, jadi yang paling ia butuhkan adalah didengar dan ditemani. Pilihan lain juga baik, tetapi terlalu cepat: kajian (spiritual), catatan kuliah (ilmu), dan acara kumpul (sosial) bisa menyusul setelah ia tenang. Rasulullah ﷺ menggambarkan kaum mukmin bagaikan satu tubuh: jika satu bagian sakit, bagian lain ikut merasakannya (HR. Muslim)."}, {"icon": "📝🔑", "title": "Lembar jawaban ujian", "story": "Ujian tengah semester tinggal dua hari lagi. Nadia belum siap karena beberapa minggu terakhir ia sulit berkonsentrasi. Beredar kabar bahwa seorang senior menjual kunci jawaban. Nadia bercerita kepada Hafizh, teman sekelasnya, bahwa ia berpikir untuk membelinya, “sekali ini saja.” Hafizh tahu itu salah, tetapi ia juga tidak ingin Nadia merasa dihakimi.", "q": "Apa yang sebaiknya Hafizh lakukan? Semua pilihan terlihat baik, tetapi hanya satu yang paling dibutuhkan Nadia saat ini.", "opts": "Mengajaknya salat hajat dan berdoa agar ujiannya dimudahkan\nMengingatkan dengan lembut bahwa itu tidak jujur dan akan merugikannya sendiri\nMengajarinya materi ujian malam itu juga\nMemeluknya dan berkata semua akan baik-baik saja", "ans": 2, "exp": "Dukungan Moral. Yang sedang dipertaruhkan adalah kejujuran Nadia. Berdoa (spiritual), mengajari materi (ilmu), dan menenangkan (emosional) memang baik, tetapi tidak menyentuh keputusan yang akan ia ambil. Allah mengingatkan agar kita saling menasihati dalam kebenaran dan kesabaran (QS. Al-‘Asr: 3), dengan cara yang lembut agar tidak menghakimi."}, {"icon": "🍽️🪑", "title": "Bangku kosong di kantin", "story": "Nadia mulai menghindari kegiatan kelas. Ia makan sendirian, duduk di pojok perpustakaan, dan menolak ajakan kerja kelompok. Salsa, teman satu angkatannya, memperhatikan bahwa bangku di sebelah Nadia selalu kosong. Ia merasa Nadia perlahan terasing dari lingkungannya sendiri.", "q": "Apa langkah Salsa yang paling tepat? Semua pilihan terlihat baik, tetapi hanya satu yang paling dibutuhkan Nadia saat ini.", "opts": "Membelikan makanan favoritnya setiap hari\nMengirim pesan motivasi panjang agar ia semangat lagi\nMengingatkannya bahwa menyendiri bisa membuatnya jauh dari kebaikan\nMengajaknya makan bersama dan melibatkannya kembali di kelompok belajar", "ans": 4, "exp": "Dukungan Sosial. Masalah Nadia adalah keterasingan, jadi ia butuh kehadiran nyata. Makanan (materi), pesan motivasi (emosional), dan teguran (moral) tidak membuatnya kembali berada di tengah teman-temannya. Rasulullah ﷺ bersabda bahwa senyummu kepada saudaramu adalah sedekah (HR. Tirmidzi)."}, {"icon": "👛💸", "title": "Sisa uang di dompet", "story": "Kiriman uang dari orang tua Nadia terlambat bulan ini karena usaha ayahnya sedang sepi. Selama beberapa hari Nadia hanya makan mi instan dan malu meminta bantuan. Rafi, teman sekelasnya, tidak sengaja melihat dompet Nadia yang nyaris kosong saat ia membayar fotokopi.", "q": "Apa yang paling tepat dilakukan Rafi? Semua pilihan terlihat baik, tetapi hanya satu yang paling dibutuhkan Nadia saat ini.", "opts": "Membelikan makan dan menawarkan pinjaman dengan cara yang menjaga harga dirinya\nMenasihatinya agar bersabar karena rezeki sudah diatur Allah\nMengajarkannya cara mengatur keuangan bulanan\nMenghiburnya dengan berkata semua orang pernah susah", "ans": 1, "exp": "Dukungan Materi. Nadia sudah berhari-hari makan seadanya, jadi kebutuhan paling mendesak adalah makanan dan uang. Nasihat sabar (spiritual), belajar mengatur uang (ilmu), dan penghiburan (emosional) baru terasa berguna setelah kebutuhan dasarnya terpenuhi. Rasulullah ﷺ bersabda bahwa siapa yang melapangkan kesulitan seorang mukmin di dunia, Allah akan melapangkan kesulitannya di hari kiamat (HR. Muslim)."}, {"icon": "🕌📿", "title": "Sajadah yang terlipat rapi", "story": "Dulu Nadia dikenal rajin salat berjamaah dan mengaji. Kini sajadahnya terlipat rapi di sudut kamar dan jarang disentuh. Ia merasa doanya tidak dijawab dan hatinya hampa. Nabila, sahabat lamanya, menyadari hal itu ketika azan Magrib berkumandang dan Nadia hanya diam di tempat.", "q": "Bagaimana Nabila sebaiknya membantu? Semua pilihan terlihat baik, tetapi hanya satu yang paling dibutuhkan Nadia saat ini.", "opts": "Menegurnya tegas bahwa meninggalkan salat adalah dosa\nMengajaknya berlibur akhir pekan agar pikirannya segar\nMengajaknya salat berjamaah dan mengaji bersama dengan sabar, tanpa menggurui\nMemberinya buku tentang cara mengelola stres", "ans": 3, "exp": "Dukungan Spiritual. Nadia tidak sedang menentang agama, hatinya hampa dan ia rindu dekat kembali kepada Allah. Teguran keras (moral) bisa membuatnya makin menjauh, sedangkan liburan (sosial) dan buku (ilmu) tidak menjawab kerinduannya. Allah memerintahkan agar kita memohon pertolongan dengan sabar dan salat (QS. Al-Baqarah: 153)."}, {"icon": "📚✏️", "title": "Buku catatan yang kosong", "story": "Nilai Nadia turun karena ia sulit memahami materi dan ketinggalan banyak pertemuan. Ia sering meminta jawaban tugas kepada Salma, teman satu kelompoknya, supaya tugas selesai tepat waktu. Salma ingin membantu, tetapi khawatir Nadia akan bergantung dan tidak pernah benar-benar paham.", "q": "Apa tindakan terbaik Salma? Semua pilihan terlihat baik, tetapi hanya satu yang paling dibutuhkan Nadia saat ini.", "opts": "Memberikan jawaban lengkap agar tugas selesai tepat waktu\nMenjelaskan konsep dan membimbingnya menemukan jawaban sendiri\nMenenangkannya dan berkata nilai bukan segalanya\nMengajaknya belajar kelompok tanpa menjelaskan materinya", "ans": 2, "exp": "Dukungan Ilmu. Jawaban instan terlihat membantu, tetapi membuat Nadia makin bergantung. Menenangkan (emosional) dan belajar kelompok (sosial) tidak menyelesaikan akar masalahnya, yaitu ia belum paham. Rasulullah ﷺ bersabda bahwa siapa yang menempuh jalan untuk mencari ilmu, Allah mudahkan baginya jalan menuju surga (HR. Muslim)."}]};
+// board positions (left %, top %) and label offsets, one per case
+var PAL=["linear-gradient(160deg,#3b3f8f,#6a63c9)","linear-gradient(160deg,#a8452f,#e08a4a)","linear-gradient(160deg,#2f7a6b,#6cc2a0)","linear-gradient(160deg,#b8862b,#f0c85a)","linear-gradient(160deg,#2c6f8f,#7cc4e0)","linear-gradient(160deg,#7a3f8f,#c07fd0)"];
+var LAY=[[10,27,"left:-42%;top:88%"],[23,57,"left:96%;top:50%"],[38,7,"left:-8%;top:88%"],[55,37,"left:-14%;top:88%"],[67,8,"left:92%;top:8%"],[79,36,"left:-6%;top:88%"]];
+var D=JSON.parse(JSON.stringify(DEFAULT));
+try{var sv=localStorage.getItem("casegame2");if(sv)D=JSON.parse(sv)}catch(e){}
+var intro=true,justSolved=-1,solved={},$=function(i){return document.getElementById(i)};
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function lines(t){return String(t).split("\n").map(function(x){return x.trim()}).filter(Boolean)}
+var MAG='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>';
+function render(){
+ var n=Object.keys(solved).length,tot=D.cases.length,open=n===tot;
+ $("prog").textContent="Terpecahkan "+n+" / "+tot;
+ var pts=[],h='<div class="ttl torn">'+esc(D.title)+'</div>';
+ D.cases.forEach(function(c,i){
+  var L=LAY[i%6];pts.push((L[0]+7.5)+","+(L[1]+1.5));
+  h+='<button class="u'+(solved[i]?' done':'')+(solved[i]===2?' late':'')+(i===justSolved?' pop':'')+'" data-i="'+i+'" style="left:'+L[0]+'%;top:'+L[1]+'%;--d:'+(0.15+i*0.13).toFixed(2)+'s"><span class="pin"></span><span class="num">#'+(i+1)+'</span><div class="pol"><div class="art" style="background:'+PAL[i%6]+'">'+esc(c.icon)+'</div></div><div class="lab torn" style="'+L[2]+'">'+esc(c.title)+'<span class="mag">'+MAG+'</span></div></button>';
+ });
+ h='<svg class="str" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="'+pts.join(" ")+'" fill="none" stroke="#d63a3a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'+h;
+ h+='<div class="cap torn">'+esc(D.sub)+'</div>';
+ h+='<button class="fin'+(open?'':' lock')+'" id="fin"><span class="q">?</span><span class="tag torn"><span style="flex:1">'+esc(D.finalTitle)+'</span><span class="st">'+(open?'★':'🔒')+'</span></span></button>';
+ $("stage").innerHTML=h;$("stage").classList.toggle("intro",intro);intro=false;justSolved=-1;
+}
+var tmr=null;function stopT(){if(tmr){clearInterval(tmr);tmr=null}}function TM(){return D.timer==null?60:D.timer}
+function show(html){stopT();$("ov").innerHTML=html;$("ov").classList.add("on");$("ov").scrollTop=0}
+function hide(){stopT();$("ov").classList.remove("on")}
+function openCase(i){
+ var c=D.cases[i],o=lines(c.opts),pick=-1,two=o.length===2;
+ show('<div class="scr"><div class="fold"><span class="clip"></span><h3>'+esc(c.title)+'</h3><div class="pol"><div class="art" style="background:'+PAL[i%6]+'">'+esc(c.icon)+'</div></div></div>'+
+  '<div class="pap" id="pap"><div class="tm" id="tm"><div class="tb" id="tb"></div></div><span class="tt" id="tt"></span><span class="nb">#'+(i+1)+'</span><button class="back" id="back" aria-label="Back">↩</button><p>'+esc(c.story).replace(/\n/g,"<br>")+'</p><div class="qq">'+esc(c.q)+'</div>'+
+  '<div class="'+(two?'opts2':'')+'">'+o.map(function(t,k){return '<button class="opt" data-k="'+k+'">'+esc(t)+'</button>'}).join("")+'</div>'+
+  '<button class="send" id="send">Kirim</button><div class="fb" id="fb"></div></div></div>');
+ var bs=document.querySelectorAll(".opt");
+ if(!(TM()>0&&!solved[i])){$("tm").remove();$("tt").remove()}
+ else{
+  var left=TM(),total=TM();
+  var tick=function(){
+   $("tt").textContent="\u23f1 "+Math.floor(left/60)+":"+("0"+left%60).slice(-2);
+   $("tb").style.width=(left/total*100)+"%";
+   var u=left<=10;$("tm").classList.toggle("urgent",u);$("tt").classList.toggle("urgent",u);
+   if(left<=0){stopT();timeUp();return}
+   left--;
+  };
+  var timeUp=function(){
+   solved[i]=2;
+   bs.forEach(function(b){b.disabled=true;if(+b.dataset.k+1===+c.ans)b.classList.add("ok")});
+   var fb=$("fb");fb.className="fb bad";fb.textContent="\u23f0 Waktu habis! Jawabannya: "+o[c.ans-1]+". "+c.exp;
+   $("send").textContent="Lanjut";$("send").onclick=hide;
+   render();
+   if(Object.keys(solved).length===D.cases.length)setTimeout(openWin,2600);
+  };
+  tick();tmr=setInterval(tick,1000);
+ }
+ bs.forEach(function(b){b.onclick=function(){pick=+b.dataset.k;bs.forEach(function(x){x.classList.remove("sel")});b.classList.add("sel")}});
+ $("back").onclick=hide;
+ $("send").onclick=function(){
+  var fb=$("fb");
+  if(pick<0){fb.className="fb bad";fb.textContent="Pilih jawaban dulu.";return}
+  if(pick+1===+c.ans){stopT();solved[i]=1;justSolved=i;$("pap").insertAdjacentHTML("beforeend",'<div class="stamp">BENAR!</div>');var all=Object.keys(solved).length===D.cases.length;confetti(all?60:40);if(all)setTimeout(openWin,2200);fb.className="fb good";fb.textContent="✓ Benar! "+c.exp;$("send").textContent="Kembali ke papan";$("send").onclick=hide;render()}
+  else{fb.className="fb bad";fb.textContent="Belum tepat. Coba lagi.";var m=$("pap");m.classList.remove("shake");void m.offsetWidth;m.classList.add("shake")}
+ };
+}
+var WT="Kasus terpecahkan!",WX="Hebat, semua petunjuk terpecahkan.";
+function openWin(){
+ confetti(120);setTimeout(function(){confetti(80)},900);
+ show('<div class="win"><div class="stars"><span>⭐</span><span style="animation-delay:.3s">⭐</span><span style="animation-delay:.6s">⭐</span></div><div class="trophy">🏆</div><h1>'+esc(D.winTitle||WT)+'</h1><div class="badge">KASUS DITUTUP</div><p>'+esc(D.winText||WX).replace(/\n/g,"<br>")+'</p><button id="rv">🕵️ Baca pengungkapan akhir</button><br><button class="g" id="bk">Kembali ke papan</button><button class="g" id="ag">↺ Main lagi</button></div>');
+ $("rv").onclick=openFinal;$("bk").onclick=hide;
+ $("ag").onclick=function(){hide();solved={};intro=true;render()};
+}
+function confetti(n){var cs=["#f7d94c","#d63a3a","#2e8b57","#5aa9e6","#fff"];for(var k=0;k<n;k++){var d=document.createElement("i");d.className="cf";d.style.left=Math.random()*100+"vw";d.style.background=cs[k%5];d.style.setProperty("--t",(1.6+Math.random()*1.6)+"s");d.style.setProperty("--x",(Math.random()*160-80)+"px");d.style.animationDelay=Math.random()*.3+"s";document.body.appendChild(d);setTimeout(d.remove.bind(d),3600)}}
+function openFinal(){
+ confetti(90);show('<div class="scr"><div class="fold"><span class="clip"></span><h3>'+esc(D.finalTitle)+'</h3><div class="pol"><div class="art">'+esc(D.finalIcon)+'</div></div></div><div class="pap"><button class="back" id="back">↩</button><div class="qq" style="margin-top:20px">'+esc(D.finalTitle)+'</div><p>'+esc(D.finalText).replace(/\n/g,"<br>")+'</p></div></div>');
+ $("back").onclick=hide;
+}
+function openEdit(){
+ var f=function(id,l,v,ta){return '<label>'+l+'</label>'+(ta?'<textarea rows="'+ta+'" id="'+id+'">'+esc(v)+'</textarea>':'<input id="'+id+'" value="'+esc(v)+'">')};
+ var h='<div class="ed"><h2>Edit game</h2>'+f("e_t","Judul papan (kiri atas)",D.title)+f("e_s","Ringkasan kasus (bawah papan)",D.sub,2)+f("e_fi","Ikon akhir (emoji)",D.finalIcon)+f("e_ft","Judul akhir (kanan bawah)",D.finalTitle)+f("e_fx","Teks pengungkapan akhir",D.finalText,4)+f("e_wt","Judul layar menang",D.winTitle||WT)+f("e_wx","Pesan layar menang",D.winText||WX,3)+f("e_tm","Timer per petunjuk (detik, 0 = tanpa timer)",TM());
+ D.cases.forEach(function(c,i){h+='<fieldset><legend>Kasus #'+(i+1)+'</legend><div class="row"><div style="max-width:90px">'+f("i"+i,"Ikon",c.icon)+'</div><div>'+f("t"+i,"Label di papan",c.title)+'</div></div>'+f("s"+i,"Kasus (cerita / petunjuk)",c.story,3)+f("q"+i,"Pertanyaan",c.q)+f("o"+i,"Pilihan jawaban, satu per baris",c.opts,3)+f("a"+i,"Nomor jawaban benar (1 = baris pertama)",c.ans)+f("x"+i,"Penjelasan setelah benar",c.exp,2)+'</fieldset>'});
+ h+='<button id="save">Simpan</button><button id="cancel">Batal</button><button id="def">Muat contoh</button></div>';
+ show(h);
+ $("cancel").onclick=hide;
+ $("def").onclick=function(){D=JSON.parse(JSON.stringify(DEFAULT));openEdit()};
+ $("save").onclick=function(){
+  var v=function(i){return $(i).value};
+  D.title=v("e_t");D.sub=v("e_s");D.finalIcon=v("e_fi");D.finalTitle=v("e_ft");D.finalText=v("e_fx");D.winTitle=v("e_wt");D.winText=v("e_wx");D.timer=Math.max(0,parseInt(v("e_tm"))||0);
+  D.cases.forEach(function(c,i){c.icon=v("i"+i);c.title=v("t"+i);c.story=v("s"+i);c.q=v("q"+i);c.opts=v("o"+i);c.ans=parseInt(v("a"+i))||1;c.exp=v("x"+i)});
+  try{localStorage.setItem("casegame2",JSON.stringify(D))}catch(e){}
+  solved={};hide();render();
+ };
+}
+$("stage").onclick=function(e){
+ var b=e.target.closest("button");if(!b)return;
+ if(b.id==="fin"){if(b.classList.contains("lock")){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake")}else openFinal()}
+ else openCase(+b.dataset.i);
+};
+$("edit").onclick=openEdit;
+$("reset").onclick=function(){solved={};intro=true;render()};
+render();
+</script>
+</body>
+</html>
